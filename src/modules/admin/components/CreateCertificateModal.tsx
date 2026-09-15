@@ -53,6 +53,7 @@ export const CreateCertificateModal = () => {
     const next = new URLSearchParams(searchParams);
     next.delete("create");
     setSearchParams(next);
+    setForm(initialForm);
   };
 
   const handleSubmit = async () => {
