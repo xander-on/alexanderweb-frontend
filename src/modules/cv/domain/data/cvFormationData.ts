@@ -43,23 +43,24 @@ export const formation = [
       },
 
       // {
-      //   "name": "Vue JS",
+      //   "name": "React Native (Apps Moviles)",
       //   "description": [
-      //     "Servicios",
-      //     "State Vuex",
-      //     "Formularios",
-      //     "Rutas",
+      //     "Expo",
+      //     "Componentes",
+      //     "Personalizacion",
+      //     "Estados",
+      //     "Routes",
       //   ]
       // },
 
       {
-        "name": "React Native (Apps Moviles)",
+        "name": "Angular",
         "description": [
-          "Expo",
-          "Componentes",
-          "Personalizacion",
-          "Estados",
-          "Routes",
+          "RxJs",
+          "Formularios Reactivos",
+          "Librerias UI",
+          "Interceptores y Guards",
+          "Pruebas unitarias",
         ]
       },
     ]
@@ -98,7 +99,7 @@ export const formation = [
       },
 
       {
-        "name": "Python - Django - FastApi",
+        "name": "Python - FastApi",
         "description": [
           "API Rest",
           "GraphQL",
@@ -107,15 +108,15 @@ export const formation = [
         ]
       },
 
-      {
-        "name": "Java",
-        "description": [
-          "API Rest",
-          "Spring Boot",
-          "JPA",
-          "Prog. Orientad a Objetos"
-        ]
-      },
+      // {
+      //   "name": "Java",
+      //   "description": [
+      //     "API Rest",
+      //     "Spring Boot",
+      //     "JPA",
+      //     "Prog. Orientad a Objetos"
+      //   ]
+      // },
       
     ]
   },

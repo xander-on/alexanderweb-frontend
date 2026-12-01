@@ -8,7 +8,7 @@ export const CvExperience = () => {
 
         <div>
           <h5 className="text-base font-bold">Servident S.A</h5>
-          <h6 style={{ fontSize: "16px"}}>Desarrollador Web <small>(Enero 2024 - Enero 2026)</small></h6>
+          <h6 style={{ fontSize: "16px"}}>Desarrollador Web <small>(Enero 2024 - Mayo 2026)</small></h6>
           <ul className="list-disc pl-4">
             <li>Desarrollo Frontend React Js</li>
             <li>Desarrollo Backend con Python Django - Node Js - .Net</li>
