@@ -158,7 +158,7 @@ export const formation = [
           
           "Principios SOLID y Clean Code",
           "Accesibilidad y Optimización web",
-          "Fundamentos de Experiencia de Usuario (UX)",
+          "Fundamentos de UX",
           // "Figma / Prototipado de interfaces"
         ]
       }

@@ -1,6 +1,6 @@
 export const personalInfo = {
   name        : "Ing. Alexander Moreno",
-  position    : "Desarrollador Web y Móvil",
+  position    : "Software Developer",
   imageAvatar : "https://files.alexanderweb.cloud/cv/images/image-avatar.png",
   info: [
     {

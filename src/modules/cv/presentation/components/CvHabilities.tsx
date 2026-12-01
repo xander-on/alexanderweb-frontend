@@ -13,7 +13,7 @@ export const CVHabilities = () => {
             (h, index) => 
             <li 
               key={index}
-              className="md:w-1/3 mb-1"
+              className="md:w-1/3 mb-1 text-sm"
             >
               <span>{h}</span>
             </li> 
