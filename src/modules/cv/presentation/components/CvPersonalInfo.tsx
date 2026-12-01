@@ -1,6 +1,3 @@
-
-
-
 import { CvLogosTech } from './CvLogosTech';
 import { Button } from '@/libraries/neo_brutalist/components/ui/button';
 import { personalInfo } from '@/modules/cv/domain/data/personalInfo';
@@ -15,7 +12,7 @@ export const CvPersonalInfo = () => {
         <img 
           width="170" 
           height="170" 
-          src={ `https://backend.alexanderweb.cloud/uploads/avatar2025_852f8b76dc.png` } 
+          src={ `https://res.cloudinary.com/du3rlnr85/image/upload/v1796084335/alexander_web/assets/avatar2027.png` } 
           alt=""
           className="rounded-full"
         />
