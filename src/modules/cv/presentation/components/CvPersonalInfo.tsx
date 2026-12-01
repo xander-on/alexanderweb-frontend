@@ -1,22 +1,19 @@
-import { CvLogosTech } from './CvLogosTech';
-import { Button } from '@/libraries/neo_brutalist/components/ui/button';
+import { CvLogosTech }  from './CvLogosTech';
+import { Button }       from '@/libraries/neo_brutalist/components/ui/button';
 import { personalInfo } from '@/modules/cv/domain/data/personalInfo';
-import { Link } from 'react-router-dom';
-
+import { Link }         from 'react-router-dom';
 
 export const CvPersonalInfo = () => {
   return (
-    <div className="flex gap-4 mx-5 mb-8 justify-between"> 
+    <div className="flex flex-col-reverse md:flex-row gap-4 mx-5 mb-8 justify-between"> 
 
-      
-
-      <div className="flex items-end w-1/2">
+      <div className="flex items-end md:w-1/2">
         <img
           width     = "130" 
           height    = "120" 
           src       = "https://res.cloudinary.com/du3rlnr85/image/upload/v1796158777/alexander_web/assets/qr-page_eygpmk.png" 
           alt       = ""
-          className = "ml-4"
+          className = "ml-4 hidden md:block"
         />
 
         <div className='ml-4'>
@@ -48,8 +45,7 @@ export const CvPersonalInfo = () => {
         </div>
       </div>
 
-
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col-reverse md:flex-row items-center gap-4">
         <div>
           <h5 className='mt-4'>{ personalInfo.name }</h5>
           <div>{ personalInfo.position }</div>
@@ -72,8 +68,8 @@ export const CvPersonalInfo = () => {
         <img 
           width="170" 
           height="170" 
-          src={ `https://res.cloudinary.com/du3rlnr85/image/upload/v1796084335/alexander_web/assets/avatar2027.png` } 
-          alt=""
+          src={`https://res.cloudinary.com/du3rlnr85/image/upload/v1796084335/alexander_web/assets/avatar2027.png`} 
+          alt="avatar alexander"
           className="rounded-full"
         />
       </div> 
