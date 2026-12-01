@@ -43,11 +43,11 @@ export const CvPersonalInfo = () => {
 
         <div className='flex justify-end'>
           <img
-            width  ="150" 
-            height ="150" 
-            src    ="https://backend.alexanderweb.cloud/uploads/qr_f1ef3bf7ce.png" 
-            alt    =""
-            className="mb-2"
+            width     = "150" 
+            height    = "150" 
+            src       = "https://res.cloudinary.com/du3rlnr85/image/upload/v1796158777/alexander_web/assets/qr-page_eygpmk.png" 
+            alt       = ""
+            className = "mb-2"
           />
             
           {/* <a 
