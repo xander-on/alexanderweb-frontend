@@ -10,9 +10,10 @@ export class CertificateMapper {
       name        : certificate.name,
       link        : certificate.link,
       description : certificate.description,
-      fecha       : certificate.date,
+      date        : certificate.date,
       image       : certificate.image,
-      tags        : certificate.tags
+      tags        : certificate.tags,
+      isActive    : certificate.isActive
     }  
   }
 }

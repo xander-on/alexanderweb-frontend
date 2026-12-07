@@ -14,6 +14,7 @@ export interface CertificateResponse {
   date        : string;
   image       : string;
   tags        : CertificateTag[];
+  isActive    : boolean
 }
 
 

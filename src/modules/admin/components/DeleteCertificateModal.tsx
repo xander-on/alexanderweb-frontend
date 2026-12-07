@@ -59,14 +59,14 @@ export const DeleteCertificateModal = () => {
           </DialogDescription>
         </DialogHeader>
 
-        {certificate ? (
-          <p>
-            ¿Seguro que deseas eliminar el certificate{" "}
-            <span className="font-bold">{certificate.name}</span>? Esta acción no se puede deshacer.
-          </p>
-        ) : (
-          <p>Certificate not found</p>
-        )}
+        {
+          certificate 
+            ? <p>
+                ¿Seguro que deseas eliminar el certificate{" "}
+                <span className="font-bold">{certificate.name}</span>?
+              </p>
+            : <p>Certificate not found</p>
+        }
 
         <DialogFooter className="mt-6 flex justify-end gap-2">
           <Button

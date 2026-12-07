@@ -10,8 +10,9 @@ export interface Certificate {
   name        : string;
   link        : string;
   description : string;
-  fecha?      : string;
-  image       : string,
-  tags        : CertificateTag[]
+  date?       : string;
+  image       : string;
+  tags        : CertificateTag[];
+  isActive    : boolean;
 }
 

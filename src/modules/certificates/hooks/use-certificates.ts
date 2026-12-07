@@ -3,8 +3,8 @@ import { getCertificatesAction } from "@/modules/certificates/actions/get-certif
 import { createCertificateAction } from "@/modules/certificates/actions/create-certificate.action";
 import { deleteCertificateAction } from "@/modules/certificates/actions/delete-certificate.action";
 import { updateCertificateAction } from "@/modules/certificates/actions/update-certificate.action";
-import type { Certificate } from "@/modules/certificates/interfaces/certificate.interface";
 import { searchCertificatesAction } from "../actions/search-certificates.action";
+import type { Certificate } from "@/modules/certificates/interfaces/certificate.interface";
 
 export enum UseCertificateType {
   GET_ALL = 'get-all',
