@@ -59,14 +59,14 @@ export const DeleteTagModal = () => {
           </DialogDescription>
         </DialogHeader>
 
-        {tag ? (
-          <p>
-            ¿Seguro que deseas eliminar el tag{" "}
-            <span className="font-bold">{tag.name}</span>? Esta acción no se puede deshacer.
-          </p>
-        ) : (
-          <p>Tag not found</p>
-        )}
+        {
+          tag 
+            ? <p>
+                ¿Seguro que deseas eliminar el tag{" "}
+                <span className="font-bold">{tag.name}</span>?
+              </p>
+            : <p>Tag not found</p>
+        }
 
         <DialogFooter className="mt-6 flex justify-end gap-2">
           <Button
@@ -77,7 +77,8 @@ export const DeleteTagModal = () => {
             Cancel
           </Button>
 
-          {tag && (
+          {
+            tag && 
             <Button
               className="bg-red-500 text-black"
               onClick={onDelete}
@@ -85,7 +86,7 @@ export const DeleteTagModal = () => {
             >
               Delete
             </Button>
-          )}
+          }
         </DialogFooter>
       </DialogContent>
     </Dialog>

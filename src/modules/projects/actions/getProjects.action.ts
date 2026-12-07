@@ -1,54 +1,19 @@
-import { strapiApi } from "@/config/api/strapiApi";
+import { backendApi } from "@/config/api/backendApi";
 import { ProjectMapper } from "@/modules/projects/mappers/project.mapper";
 import type { Project } from "@/modules/projects/interfaces/project.entity";
 import type { ProjectResponse } from "@/modules/projects/interfaces/project.response";
+import type { Paginated } from "@/modules/shared/interfaces/paginated.reponse";
 
-type GraphQLResponse = {
-  data: {
-    projects: ProjectResponse[];
-  };
-};
-
-export const getProjectsAction = async (fieldFilters = {}): Promise<Project[] | null> => {
-
-  const query = `
-    query Projects(
-      $filters: ProjectFiltersInput
-    ) {
-      projects(filters: $filters) {
-        documentId
-        name
-        slug
-        description
-        appType
-        urlPreview
-        cover{
-          url
-        }
-        gallery {
-          url
-        }
-        tags {
-          nombre
-        }
-      }
-    }
-  `;
-
-  const variables = {
-    filters: {
-      ...fieldFilters
-    }
-  }
+export const getProjectsAction = async (): Promise<Project[] | null> => {
 
   try {
-    const response = await strapiApi.post<GraphQLResponse>("", { query, variables });
-    if (response.status !== 200) return null;
+    const { data } = await backendApi.get<Paginated<ProjectResponse>>("/projects/search", {
+      params: { limit: 100 }
+    });
 
-    const projects = response.data.data.projects;
-    if (!projects) return null;
+    if (!data) return null;
 
-    return projects.map(project => ProjectMapper.fromResponseToProject(project));
+    return data.data.map(project => ProjectMapper.fromResponseToProject(project));
 
   } catch (error) {
     console.log('error al cargar los proyectos', error);

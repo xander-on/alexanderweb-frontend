@@ -1,15 +1,17 @@
-
-
+export interface ProjectTagResponse {
+  id   : string;
+  name : string;
+}
 
 export interface ProjectResponse {
-  documentId      : string;
-  slug            : string;
-  name            : string;
-  description     : string;
-  appType         : string;
-  tags            : { nombre: string }[];
-  cover           : { url: string };
-  gallery         : { url: string }[];
-  urlRepositorio ?: string;
-  urlPreview     ?: string;
+  id          : string;
+  slug        : string;
+  name        : string;
+  description : string;
+  appType     : string;
+  urlPreview ?: string | null;
+  cover       : string;
+  gallery     : string[];
+  isActive    : boolean;
+  tags        : ProjectTagResponse[];
 }

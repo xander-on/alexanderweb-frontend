@@ -7,6 +7,7 @@ export interface Project {
   tags            : string[];
   cover           : string;
   gallery         : string[];
+  isActive        : boolean;
   urlRepositorio ?: string;
   urlPreview     ?: string;
 }

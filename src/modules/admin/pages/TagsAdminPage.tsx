@@ -25,22 +25,18 @@ export const TagsAdminPage = () => {
     <div className="p-4">
       <BackToMenu />
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-3xl font-bold">TAGS ADMIN</h3>
+        <h3 className="text-3xl font-bold">TAGS</h3>
         <Button onClick={() => setSearchParams({ create: "1" })}>
           <Plus />
           Crear
         </Button>
       </div>
 
-      <CreateTagModal />
-      <UpdateTagModal />
-      <DeleteTagModal />
-
       <Table>
         <TableHeader>
           <TableRow className="bg-[#1f1f1f] text-main [&_th]:text-main">
             <TableHead>Name</TableHead>
-            <TableHead>Status</TableHead>
+            <TableHead>Active</TableHead>
             <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>
@@ -52,7 +48,7 @@ export const TagsAdminPage = () => {
                 <TableCell className="font-base">
                   <div className="font-heading font-bold">{t.name}</div>
                 </TableCell>
-                <TableCell>{t.isActive ? "Active" : "Deactivate"}</TableCell>
+                <TableCell>{t.isActive ? "True" : "False"}</TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
                     <Button
@@ -78,6 +74,10 @@ export const TagsAdminPage = () => {
           }
         </TableBody>
       </Table>
+
+      <CreateTagModal />
+      <UpdateTagModal />
+      <DeleteTagModal />
     </div>
   )
 }
