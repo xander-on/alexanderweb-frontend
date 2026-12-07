@@ -10,9 +10,9 @@ import {
 } from "@/libraries/neo_brutalist/components/ui/table";
 import { Button } from "@/libraries/neo_brutalist/components/ui/button";
 import { useTags } from "@/modules/tags/hooks/use-tags";
-import { CreateTagModal } from "@/modules/admin/components/CreateTagModal";
-import { UpdateTagModal } from "@/modules/admin/components/UpdateTagModal";
-import { DeleteTagModal } from "@/modules/admin/components/DeleteTagModal";
+import { CreateTagModal } from "@/modules/admin/components/Tags/CreateTagModal";
+import { UpdateTagModal } from "@/modules/admin/components/Tags/UpdateTagModal";
+import { DeleteTagModal } from "@/modules/admin/components/Tags/DeleteTagModal";
 import { BackToMenu } from "@/modules/admin/components/BackToMenu";
 
 export const TagsAdminPage = () => {
