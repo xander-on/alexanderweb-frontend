@@ -1,13 +1,7 @@
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from "@/libraries/neo_brutalist/components/ui/navigation-menu";
+import { Button, NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/libraries/neo_brutalist/components/ui";
 import { Link }      from "react-router-dom";
 import { useTheme }  from "@/modules/shared/hooks/useTheme";
 import { Sun, Moon, Menu, X, LogOut } from "lucide-react";
-import { Button }    from "@/libraries/neo_brutalist/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "@/modules/auth/hooks/use-auth";

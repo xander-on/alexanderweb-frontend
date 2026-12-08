@@ -1,5 +1,5 @@
 
-import { Dialog, DialogContent, DialogTitle } from "@/libraries/neo_brutalist/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/libraries/neo_brutalist/components/ui";
 import { useModalContainer } from "@/modules/shared/hooks/useModalContainer";
 
 interface Props {

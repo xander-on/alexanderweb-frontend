@@ -2,7 +2,7 @@ import { useState }  from "react";
 import { useSearchParams }      from "react-router-dom";
 import ReactMarkdown            from 'react-markdown';
 import Zoom                     from "yet-another-react-lightbox/plugins/zoom";
-import { Dialog, DialogContent, DialogTitle } from "@/libraries/neo_brutalist/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/libraries/neo_brutalist/components/ui";
 import { useModalContainer } from "@/modules/shared/hooks/useModalContainer";
 import { Tag }             from "@/modules/shared/components/Tag"
 import Lightbox                 from 'yet-another-react-lightbox';

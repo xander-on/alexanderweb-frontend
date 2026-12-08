@@ -1,4 +1,4 @@
-import { Skeleton } from "@/libraries/neo_brutalist/components/ui/skeleton";
+import { Skeleton } from "@/libraries/neo_brutalist/components/ui";
 
 export const ProjectCardSkeleton = ({ repeat }: { repeat: number }) => {
   return (

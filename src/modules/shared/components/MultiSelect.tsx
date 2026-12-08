@@ -34,7 +34,9 @@ export const MultiSelect = ({
   }, []);
 
   const toggle = (id: string) => {
-    onChange(value.includes(id) ? value.filter(v => v !== id) : [...value, id]);
+    onChange(value.includes(id) 
+      ? value.filter(v => v !== id) 
+      : [...value, id]);
   };
 
   const remove = (id: string) => {

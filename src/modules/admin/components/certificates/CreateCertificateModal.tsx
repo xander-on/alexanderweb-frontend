@@ -1,16 +1,16 @@
 import { useState, type ChangeEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/libraries/neo_brutalist/components/ui/dialog";
-import { Button } from "@/libraries/neo_brutalist/components/ui/button";
-import { Input } from "@/libraries/neo_brutalist/components/ui/input";
-import { Label } from "@/libraries/neo_brutalist/components/ui/label";
-import { Textarea } from "@/libraries/neo_brutalist/components/ui/textarea";
+  Input,
+  Label,
+  Textarea,
+} from "@/libraries/neo_brutalist/components/ui";
 import { uploadFileAction, type FileUploadData } from "@/modules/shared/files/upload-file.action";
 import { useCertificates, UseCertificateType } from "@/modules/certificates/hooks/use-certificates";
 import { useTags } from "@/modules/tags/hooks/use-tags";

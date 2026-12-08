@@ -1,13 +1,16 @@
 import { useRef } from "react";
 import {
-  Dialog, DialogContent,
-  DialogFooter, DialogHeader, DialogTitle,
-} from "@/libraries/neo_brutalist/components/ui/dialog";
-import { Button } from "@/libraries/neo_brutalist/components/ui/button";
-import { Input } from "@/libraries/neo_brutalist/components/ui/input";
-import { Label } from "@/libraries/neo_brutalist/components/ui/label";
-import { Textarea } from "@/libraries/neo_brutalist/components/ui/textarea";
-import { Switch } from "@/libraries/neo_brutalist/components/ui/switch";
+  Button,
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  Label,
+  Switch,
+  Textarea,
+} from "@/libraries/neo_brutalist/components/ui";
 import { MultiSelect } from "@/modules/shared/components/MultiSelect";
 import { useUpdateCertificateForm } from "../../hooks/use-update-certificate-form";
 import { DialogDescription } from "@radix-ui/react-dialog";

@@ -1,9 +1,15 @@
 import { useState, type ChangeEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/libraries/neo_brutalist/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/libraries/neo_brutalist/components/ui/card";
-import { Input } from "@/libraries/neo_brutalist/components/ui/input";
-import { Label } from "@/libraries/neo_brutalist/components/ui/label";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Input,
+  Label,
+} from "@/libraries/neo_brutalist/components/ui";
 import { PasswordInput } from "@/modules/shared/components/PasswordInput";
 import { useAuth } from "@/modules/auth/hooks/use-auth";
 import { toast } from "sonner";

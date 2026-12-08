@@ -1,14 +1,14 @@
 import { useSearchParams } from "react-router-dom";
 import { Plus, Eye, Pencil, Trash2 } from "lucide-react";
 import {
+  Button,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from "@/libraries/neo_brutalist/components/ui/table";
-import { Button } from "@/libraries/neo_brutalist/components/ui/button";
+} from "@/libraries/neo_brutalist/components/ui";
 import { useCertificates, UseCertificateType } from "@/modules/certificates/hooks/use-certificates";
 import { CertificateViewer } from "@/modules/certificates/components/CertificateViewer";
 import { CreateCertificateModal } from "@/modules/admin/components/certificates/CreateCertificateModal";

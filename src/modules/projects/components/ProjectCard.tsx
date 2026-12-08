@@ -3,14 +3,13 @@ import { Tag } from "@/modules/shared/components/Tag";
 import { Link } from "react-router-dom";
 
 import { 
+  Button,
   Card, 
   CardContent, 
   CardFooter, 
   CardHeader, 
   CardTitle, 
-} from "@/libraries/neo_brutalist/components/ui/card";
-
-import { Button } from "@/libraries/neo_brutalist/components/ui/button";
+} from "@/libraries/neo_brutalist/components/ui";
 import type { Project } from "@/modules/projects/interfaces/project.entity";
 
 type Props = {

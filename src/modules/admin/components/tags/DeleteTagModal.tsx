@@ -1,13 +1,13 @@
 import { useSearchParams } from "react-router-dom";
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/libraries/neo_brutalist/components/ui/dialog";
-import { Button } from "@/libraries/neo_brutalist/components/ui/button";
+} from "@/libraries/neo_brutalist/components/ui";
 import { useTags } from "@/modules/tags/hooks/use-tags";
 import { toast } from "sonner";
 

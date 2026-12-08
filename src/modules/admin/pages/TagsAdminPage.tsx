@@ -1,14 +1,14 @@
 import { useSearchParams } from "react-router-dom";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import {
+  Button,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from "@/libraries/neo_brutalist/components/ui/table";
-import { Button } from "@/libraries/neo_brutalist/components/ui/button";
+} from "@/libraries/neo_brutalist/components/ui";
 import { useTags } from "@/modules/tags/hooks/use-tags";
 import { CreateTagModal } from "@/modules/admin/components/tags/CreateTagModal";
 import { UpdateTagModal } from "@/modules/admin/components/tags/UpdateTagModal";
