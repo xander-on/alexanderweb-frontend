@@ -1,10 +1,9 @@
-import { useCertificates, UseCertificateType } from "@/modules/certificates/hooks/use-certificates";
-import { uploadFileAction } from "@/modules/shared/files/upload-file.action";
-import { useTags } from "@/modules/tags/hooks/use-tags";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { toast } from "sonner";
-
+import { useSearchParams }     from "react-router-dom";
+import { toast }               from "sonner";
+import { useCertificates }     from "@/modules/certificates/hooks/use-certificates";
+import { uploadFileAction }    from "@/modules/shared/files/upload-file.action";
+import { useTags }             from "@/modules/tags/hooks/use-tags";
 
 const initialForm = {
   name        : "",
@@ -18,7 +17,7 @@ const initialForm = {
 
 export const useUpdateCertificateForm = () => {
 
-  const { getCerfiticatesQuery, updateCertificateMutation:mutation } = useCertificates(UseCertificateType.GET_ALL);
+  const { getCerfiticatesQuery, updateCertificateMutation:mutation } = useCertificates();
   const certificates = getCerfiticatesQuery.data ?? [];
 
   const { getTagsQuery } = useTags();
@@ -97,10 +96,6 @@ export const useUpdateCertificateForm = () => {
       toast.error("Error al actualizar el certificate");
     }
   };
-
-
-  
-
 
   return {
     openModal, onClose,

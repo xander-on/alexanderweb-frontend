@@ -1,100 +1,41 @@
-import { useState, type ChangeEvent } from "react";
-import { useSearchParams } from "react-router-dom";
 import {
   Button,
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  Input,
-  Label,
-  Textarea,
+  Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle,
+  Input, Label, Textarea,
 } from "@/libraries/neo_brutalist/components/ui";
-import { uploadFileAction, type FileUploadData } from "@/modules/shared/files/upload-file.action";
-import { useCertificates, UseCertificateType } from "@/modules/certificates/hooks/use-certificates";
-import { useTags } from "@/modules/tags/hooks/use-tags";
 import { MultiSelect } from "@/modules/shared/components/MultiSelect";
 import { DialogDescription } from "@radix-ui/react-dialog";
-import { toast } from "sonner";
+import { useCreateCertificateForm } from "../../hooks/use-create-certificate-form";
+import imageNotFound from "@/assets/images/generals/image-not-found.png";
+import { useRef } from "react";
+import { RefreshCcw } from "lucide-react";
 
-
-const initialForm = {
-  name        : "",
-  link        : "",
-  description : "",
-  date        : "",
-  image       : null as File | null,
-  tagIds      : [] as string[],
-}
 
 export const CreateCertificateModal = () => {
+  
+  const {
+    openModal, onClose,
+    tagsOpts,
+    form, setForm,
+    previewUrl,
+    onSubmit,
+    mutation
+  } = useCreateCertificateForm();
 
-  const { createCertificateMutation } = useCertificates(UseCertificateType.MUTATE);
-  const { getTagsQuery } = useTags();
+  const isPending = mutation.isPending;
 
-  const activeTags = getTagsQuery.data?.filter(t => t.isActive) ?? [];
+  const isDisabledSubmit = !form.name 
+    || !form.description 
+    || !form.image 
+    || mutation.isPending
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const open = searchParams.has("create");
-
-  const [form, setForm] = useState(initialForm);
-
-  const updateField = (field: keyof typeof initialForm) => (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => setForm(prev => ({ ...prev, [field]: e.target.value }));
-
-  const updateTagIds = (tagIds: string[]) => setForm(prev => ({ ...prev, tagIds }));
-
-  const isDisabledSubmit = !form.name || !form.description || !form.image || createCertificateMutation.isPending
-
-  const handleClose = () => {
-    if (createCertificateMutation.isPending) return;
-    const next = new URLSearchParams(searchParams);
-    next.delete("create");
-    setSearchParams(next);
-    setForm(initialForm);
-  };
-
-  const handleSubmit = async () => {
-    
-    try{
-      let image = "";
-      if (form.image){
-        const fileData:FileUploadData = {
-          file:form.image,
-          type:'certificates',
-        }
-        const { url } = await uploadFileAction(fileData);
-        image = url;
-      }
-
-      createCertificateMutation.mutate(
-        {
-          name        : form.name,
-          link        : form.link,
-          description : form.description,
-          date        : form.date,
-          image,
-          tagIds      : form.tagIds,
-        }, 
-        {
-          onSuccess: () => {
-            handleClose();
-            toast.success("Certificate creado correctamente");
-          },
-          onError: () => toast.error("Error al crear el certificate")
-        }
-      );
-
-    }catch(err){
-      console.log(err);
-      toast.error("Error al crear el certificate");
-    }
-  };
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <Dialog open={open} onOpenChange={handleClose}>
+    <Dialog 
+      open={openModal} 
+      onOpenChange={onClose}
+    >
       <DialogContent >
         <DialogHeader>
           <DialogTitle>Create Certificate</DialogTitle>
@@ -106,18 +47,10 @@ export const CreateCertificateModal = () => {
             <Label>Name <span className="text-red-500" aria-hidden="true">*</span></Label>
             <Input 
               value={form.name} 
-              onChange={updateField("name")} 
+              onChange={e => setForm(s => ({ ...s, name: e.target.value}) )}
               placeholder="Certificate name" 
               aria-required="true"
-            />
-          </div>
-
-          <div className="grid gap-2">
-            <Label>Link</Label>
-            <Input 
-              value={form.link} 
-              onChange={updateField("link")} 
-              placeholder="https://..." 
+              disabled={isPending}
             />
           </div>
 
@@ -125,10 +58,59 @@ export const CreateCertificateModal = () => {
             <Label>Description <span className="text-red-500" aria-hidden="true">*</span></Label>
             <Textarea 
               value={form.description} 
-              onChange={updateField("description")} 
+              onChange={e => setForm(s => ({ ...s, description: e.target.value}) )} 
               placeholder="Description" 
               rows={3}
               aria-required="true"
+              disabled={isPending}
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <Label>Image <span className="text-red-500" aria-hidden="true">*</span></Label>
+
+            <div className="flex items-center justify-center mt-2 gap-4">
+              <div className="flex flex-col items-center gap-1">
+                <img
+                  src={previewUrl ?? imageNotFound}
+                  alt={form.image?.name ?? "Imagen del certificado"}
+                  className="h-30 w-40 object-cover border border-border"
+                />
+                <span className="text-xs opacity-70">
+                  {form.image ? "New" : "No image"}
+                </span>
+              </div>
+
+              <div className="w-4/12 flex justify-center">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={e => setForm(prev => ({ ...prev, image: e.target.files?.[0] ?? null }))}
+                  aria-required="true"
+                  disabled={isPending}
+                />
+                <Button
+                  type="button"
+                  variant="neutral"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isPending}
+                >
+                  Change
+                  <RefreshCcw />
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-2">
+            <Label>Tags</Label>
+            <MultiSelect
+              options={tagsOpts}
+              value={form.tagIds}
+              onChange={tagIds => setForm(s => ({ ...s, tagIds }) )}
+              placeholder="Selecciona los tags"
             />
           </div>
 
@@ -137,49 +119,40 @@ export const CreateCertificateModal = () => {
             <Input 
               type="date" 
               value={form.date} 
-              onChange={updateField("date")} 
+              onChange={e => setForm(s => ({ ...s, date: e.target.value}) )} 
+              disabled={isPending}
             />
           </div>
 
           <div className="grid gap-2">
-            <Label>Tags</Label>
-            <MultiSelect
-              options={activeTags}
-              value={form.tagIds}
-              onChange={updateTagIds}
-              placeholder="Selecciona los tags"
-            />
-          </div>
-
-          <div className="grid gap-2">
-            <Label>Image <span className="text-red-500" aria-hidden="true">*</span></Label>
+            <Label>Link</Label>
             <Input 
-              type="file" 
-              accept="image/*" 
-              onChange={e => setForm(prev => ({ ...prev, image: e.target.files?.[0] ?? null }))} 
-              aria-required="true"
+              value={form.link} 
+              onChange={e => setForm(s => ({ ...s, link: e.target.value}) )}
+              placeholder="https://..." 
+              disabled={isPending}
             />
           </div>
 
-          
         </div>
 
         <DialogFooter className="mt-6">
           <Button 
             variant="neutral" 
-            onClick={handleClose} 
-            disabled={createCertificateMutation.isPending}
+            onClick={onClose} 
+            disabled={isPending}
           >
             Cancel
           </Button>
 
           <Button 
-            onClick={handleSubmit} 
+            onClick={onSubmit} 
             disabled={isDisabledSubmit}
           >
             Create
           </Button>
         </DialogFooter>
+
       </DialogContent>
     </Dialog>
   );

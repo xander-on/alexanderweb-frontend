@@ -13,20 +13,22 @@ export enum UseCertificateType {
   MUTATE  = 'mutate'
 }
 
-export const useCertificates = (queryKey: UseCertificateType) => {
+const staleTime = 100 * 60 * 5;
+
+export const useCertificates = () => {
 
   const getCerfiticatesQuery = useQuery<Certificate[]>({
     queryKey: ['all-certificates'],
     queryFn: getCertificatesAction,
-    staleTime: 1000 * 60 * 5,
-    enabled: queryKey === UseCertificateType.GET_ALL
+    staleTime,
+    // enabled: queryKey === UseCertificateType.GET_ALL
   });
 
   const searchCertificatesQuery = useQuery<Certificate[]>({
     queryKey: ['search-certificates'],
     queryFn: searchCertificatesAction,
-    staleTime: 1000 * 60 * 5,
-    enabled: queryKey === UseCertificateType.SEARCH
+    staleTime,
+    // enabled: queryKey === UseCertificateType.SEARCH
   });
 
   const createCertificateMutation = useMutation({
