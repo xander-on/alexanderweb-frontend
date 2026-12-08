@@ -11,9 +11,9 @@ import {
 import { Button } from "@/libraries/neo_brutalist/components/ui/button";
 import { useCertificates, UseCertificateType } from "@/modules/certificates/hooks/use-certificates";
 import { CertificateViewer } from "@/modules/certificates/components/CertificateViewer";
-import { CreateCertificateModal } from "@/modules/admin/components/Certificates/CreateCertificateModal";
-import { DeleteCertificateModal } from "@/modules/admin/components/Certificates/DeleteCertificateModal";
-import { UpdateCertificateModal } from "@/modules/admin/components/Certificates/UpdateCertificateModal";
+import { CreateCertificateModal } from "@/modules/admin/components/certificates/CreateCertificateModal";
+import { DeleteCertificateModal } from "@/modules/admin/components/certificates/DeleteCertificateModal";
+import { UpdateCertificateModal } from "@/modules/admin/components/certificates/UpdateCertificateModal";
 import { Tag } from "@/modules/shared/components/Tag";
 import { BackToMenu } from "@/modules/admin/components/BackToMenu";
 

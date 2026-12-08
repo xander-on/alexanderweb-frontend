@@ -1,0 +1,97 @@
+import { useCertificates, UseCertificateType } from "@/modules/certificates/hooks/use-certificates";
+import { uploadFileAction } from "@/modules/shared/files/upload-file.action";
+import { useTags } from "@/modules/tags/hooks/use-tags";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
+
+
+const initialForm = {
+  name        : "",
+  link        : "",
+  description : "",
+  date        : "",
+  image       : null as File | null,
+  tagIds      : [] as string[],
+}
+
+export const useUpdateCertificateForm = () => {
+
+  const { getCerfiticatesQuery, updateCertificateMutation:mutation } = useCertificates(UseCertificateType.GET_ALL);
+  const certificates = getCerfiticatesQuery.data ?? [];
+
+  const { getTagsQuery } = useTags();
+  const tagsOpts = getTagsQuery.data?.filter(t => t.isActive) ?? [];
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const updateId = searchParams.get("update");
+  const certificate = certificates.find(c => c.token === updateId);
+  const openModal = !!updateId;
+
+  const [form, setForm] = useState(initialForm);
+
+  useEffect(() => {
+    if (!certificate) return;
+    setForm({
+      name        : certificate.name ?? "",
+      link        : certificate.link ?? "",
+      description : certificate.description ?? "",
+      date        : certificate.date?.split("T")[0] ?? "",
+      image       : null,
+      tagIds      : certificate.tags.map(t => t.id),
+    });
+  }, [certificate]);
+  
+
+  const onClose = () => {
+    if (mutation.isPending) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete("update");
+    setSearchParams(next);
+  };
+
+  const onSubmit = async () => {
+    if (!updateId) return;
+
+    try{
+      let image: string | undefined;
+
+      if (form.image){
+        const { url } = await uploadFileAction(form.image);
+        image = url;
+      }
+
+      mutation.mutate({
+        id          : updateId,
+        name        : form.name,
+        link        : form.link,
+        description : form.description,
+        date        : form.date ? new Date(form.date).toISOString() : null,
+        image,
+        tagIds      : form.tagIds,
+      }, {
+        onSuccess: () => {
+          onClose();
+          toast.success("Certificate actualizado correctamente");
+        },
+        onError: () => toast.error("Error al actualizar el certificate")
+      });
+
+    }catch(err){
+      console.log(err);
+      toast.error("Error al actualizar el certificate");
+    }
+  };
+
+
+  return {
+    openModal,
+    onClose,
+    certificate,
+    tagsOpts,
+    form,
+    setForm,
+    onSubmit,
+    mutation
+  }
+}

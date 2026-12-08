@@ -11,7 +11,7 @@ import { Button } from "@/libraries/neo_brutalist/components/ui/button";
 import { Input } from "@/libraries/neo_brutalist/components/ui/input";
 import { Label } from "@/libraries/neo_brutalist/components/ui/label";
 import { Textarea } from "@/libraries/neo_brutalist/components/ui/textarea";
-import { uploadFileAction } from "@/modules/shared/files/upload-file.action";
+import { uploadFileAction, type FileUploadData } from "@/modules/shared/files/upload-file.action";
 import { useCertificates, UseCertificateType } from "@/modules/certificates/hooks/use-certificates";
 import { useTags } from "@/modules/tags/hooks/use-tags";
 import { MultiSelect } from "@/modules/shared/components/MultiSelect";
@@ -57,27 +57,35 @@ export const CreateCertificateModal = () => {
   };
 
   const handleSubmit = async () => {
+    
     try{
       let image = "";
       if (form.image){
-        const { url } = await uploadFileAction(form.image);
+        const fileData:FileUploadData = {
+          file:form.image,
+          type:'certificates',
+        }
+        const { url } = await uploadFileAction(fileData);
         image = url;
       }
 
-      createCertificateMutation.mutate({
-        name        : form.name,
-        link        : form.link,
-        description : form.description,
-        date        : form.date ? new Date(form.date).toISOString() : null,
-        image,
-        tagIds      : form.tagIds,
-      }, {
-        onSuccess: () => {
-          handleClose();
-          toast.success("Certificate creado correctamente");
-        },
-        onError: () => toast.error("Error al crear el certificate")
-      });
+      createCertificateMutation.mutate(
+        {
+          name        : form.name,
+          link        : form.link,
+          description : form.description,
+          date        : form.date,
+          image,
+          tagIds      : form.tagIds,
+        }, 
+        {
+          onSuccess: () => {
+            handleClose();
+            toast.success("Certificate creado correctamente");
+          },
+          onError: () => toast.error("Error al crear el certificate")
+        }
+      );
 
     }catch(err){
       console.log(err);
