@@ -6,4 +6,5 @@ export interface UpdateCertificateRequest {
   date?       : string | null;
   image?      : string;
   tagIds?     : string[];
+  isActive?   : boolean;
 }

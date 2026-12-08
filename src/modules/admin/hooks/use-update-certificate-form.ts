@@ -13,6 +13,7 @@ const initialForm = {
   date        : "",
   image       : null as File | null,
   tagIds      : [] as string[],
+  isActive    : true,
 }
 
 export const useUpdateCertificateForm = () => {
@@ -41,6 +42,7 @@ export const useUpdateCertificateForm = () => {
       date        : certificate.date?.split("T")[0] ?? "",
       image       : null,
       tagIds      : certificate.tags?.map(t => t.id) ?? [],
+      isActive    : certificate.isActive ?? true,
     });
   }, [certificate]);
 
@@ -78,9 +80,10 @@ export const useUpdateCertificateForm = () => {
         name        : form.name,
         link        : form.link,
         description : form.description,
-        date        : form.date ? new Date(form.date).toISOString() : null,
+        date        : form.date ?? null,
         image,
         tagIds      : form.tagIds,
+        isActive    : form.isActive,
       }, {
         onSuccess: () => {
           onClose();

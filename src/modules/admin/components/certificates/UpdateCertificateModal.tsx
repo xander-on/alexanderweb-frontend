@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import {
   Dialog, DialogContent,
   DialogFooter, DialogHeader, DialogTitle,
@@ -7,6 +7,7 @@ import { Button } from "@/libraries/neo_brutalist/components/ui/button";
 import { Input } from "@/libraries/neo_brutalist/components/ui/input";
 import { Label } from "@/libraries/neo_brutalist/components/ui/label";
 import { Textarea } from "@/libraries/neo_brutalist/components/ui/textarea";
+import { Switch } from "@/libraries/neo_brutalist/components/ui/switch";
 import { MultiSelect } from "@/modules/shared/components/MultiSelect";
 import { useUpdateCertificateForm } from "../../hooks/use-update-certificate-form";
 import { DialogDescription } from "@radix-ui/react-dialog";
@@ -32,7 +33,6 @@ export const UpdateCertificateModal = () => {
     mutation.isPending;
 
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
 
   return (
     <Dialog 
@@ -50,6 +50,16 @@ export const UpdateCertificateModal = () => {
         {
           certificate && 
           <div className="grid gap-4">
+
+            <div className="flex items-center justify-end gap-2">
+              <Label>Active</Label>
+              <Switch
+                checked={form.isActive}
+                onCheckedChange={checked => setForm(s => ({ ...s, isActive: checked }))}
+                disabled={isPending}
+              />
+            </div>
+
             <div className="grid gap-2">
               <Label>
                 Name{" "}
