@@ -29,6 +29,8 @@ export const useUpdateCertificateForm = () => {
   const openModal = !!updateId;
 
   const [form, setForm] = useState(initialForm);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
 
   useEffect(() => {
     if (!certificate) return;
@@ -41,6 +43,16 @@ export const useUpdateCertificateForm = () => {
       tagIds      : certificate.tags?.map(t => t.id) ?? [],
     });
   }, [certificate]);
+
+  useEffect(() => {
+    if (!form.image) {
+      setPreviewUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(form.image);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [form.image]);
   
 
   const onClose = () => {
@@ -84,13 +96,15 @@ export const useUpdateCertificateForm = () => {
   };
 
 
+  
+
+
   return {
-    openModal,
-    onClose,
+    openModal, onClose,
     certificate,
     tagsOpts,
-    form,
-    setForm,
+    form, setForm,
+    previewUrl,
     onSubmit,
     mutation
   }

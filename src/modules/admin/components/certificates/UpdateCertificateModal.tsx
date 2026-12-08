@@ -11,6 +11,7 @@ import { MultiSelect } from "@/modules/shared/components/MultiSelect";
 import { useUpdateCertificateForm } from "../../hooks/use-update-certificate-form";
 import { DialogDescription } from "@radix-ui/react-dialog";
 import imageNotFound from "@/assets/images/generals/image-not-found.png";
+import { RefreshCcw } from "lucide-react";
 
 
 export const UpdateCertificateModal = () => {
@@ -19,6 +20,7 @@ export const UpdateCertificateModal = () => {
     openModal, onClose,
     certificate, tagsOpts, 
     form, setForm,
+    previewUrl,
     onSubmit,  mutation
   } = useUpdateCertificateForm();
 
@@ -30,17 +32,7 @@ export const UpdateCertificateModal = () => {
     mutation.isPending;
 
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!form.image) {
-      setPreviewUrl(null);
-      return;
-    }
-    const url = URL.createObjectURL(form.image);
-    setPreviewUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [form.image]);
+  
 
   return (
     <Dialog 
@@ -89,31 +81,12 @@ export const UpdateCertificateModal = () => {
             </div>    
 
             <div className="grid gap-2">
-              <Label>Image <span className="text-red-500" aria-hidden="true">*</span></Label>
+              <Label>
+                Image 
+                <span className="text-red-500" aria-hidden="true">*</span>
+              </Label>
 
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={e => setForm(prev => ({ ...prev, image: e.target.files?.[0] ?? null }))}
-                aria-required="true"
-                disabled={isPending}
-              />
-              <Button
-                type="button"
-                variant="neutral"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={isPending}
-              >
-                { 
-                  form.image 
-                  ? `${form.image.name} (cambiar)` 
-                  : "Cambiar imagen"
-                }
-              </Button>
-
-              <div className="flex justify-around mt-2 gap-4">
+              <div className="flex items-center justify-center mt-2 gap-4">
                 <div className="flex flex-col items-center gap-1">
                   <img
                     src={certificate.image || imageNotFound}
@@ -134,6 +107,28 @@ export const UpdateCertificateModal = () => {
                     <span className="text-xs opacity-70">New</span>
                   </div>
                 }
+                
+                <div className="w-4/12 flex justify-center">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={e => setForm(prev => ({ ...prev, image: e.target.files?.[0] ?? null }))}
+                    aria-required="true"
+                    disabled={isPending}
+                  />
+                  <Button
+                    type="button"
+                    variant="neutral"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={isPending}
+                  >
+                    Change
+                    <RefreshCcw />
+                  </Button>
+                </div>
+
               </div>
             </div>       
 
@@ -166,8 +161,6 @@ export const UpdateCertificateModal = () => {
                 disabled={isPending}
               />
             </div>
-
-            
           </div>
         }
 
