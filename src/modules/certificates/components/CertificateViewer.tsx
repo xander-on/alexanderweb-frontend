@@ -59,9 +59,9 @@ export const CertificateViewer = () => {
               ))}
             </div>
 
-            {certificate.fecha && (
+            {certificate.date && (
               <div className="mt-2 text-sm opacity-80">
-                {certificate.fecha}
+                {certificate.date}
               </div>
             )}
 

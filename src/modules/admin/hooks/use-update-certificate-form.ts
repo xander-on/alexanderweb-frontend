@@ -38,7 +38,7 @@ export const useUpdateCertificateForm = () => {
       description : certificate.description ?? "",
       date        : certificate.date?.split("T")[0] ?? "",
       image       : null,
-      tagIds      : certificate.tags.map(t => t.id),
+      tagIds      : certificate.tags?.map(t => t.id) ?? [],
     });
   }, [certificate]);
   
@@ -57,7 +57,7 @@ export const useUpdateCertificateForm = () => {
       let image: string | undefined;
 
       if (form.image){
-        const { url } = await uploadFileAction(form.image);
+        const { url } = await uploadFileAction({ file: form.image, type: 'certificates' });
         image = url;
       }
 

@@ -46,7 +46,7 @@ export const CreateCertificateModal = () => {
 
   const updateTagIds = (tagIds: string[]) => setForm(prev => ({ ...prev, tagIds }));
 
-  const isDisabledSubmit = !form.name || !form.image || createCertificateMutation.isPending
+  const isDisabledSubmit = !form.name || !form.description || !form.image || createCertificateMutation.isPending
 
   const handleClose = () => {
     if (createCertificateMutation.isPending) return;
@@ -103,11 +103,12 @@ export const CreateCertificateModal = () => {
 
         <div className="grid gap-4">
           <div className="grid gap-2">
-            <Label>Name</Label>
+            <Label>Name <span className="text-red-500" aria-hidden="true">*</span></Label>
             <Input 
               value={form.name} 
               onChange={updateField("name")} 
               placeholder="Certificate name" 
+              aria-required="true"
             />
           </div>
 
@@ -121,12 +122,13 @@ export const CreateCertificateModal = () => {
           </div>
 
           <div className="grid gap-2">
-            <Label>Description</Label>
+            <Label>Description <span className="text-red-500" aria-hidden="true">*</span></Label>
             <Textarea 
               value={form.description} 
               onChange={updateField("description")} 
               placeholder="Description" 
               rows={3}
+              aria-required="true"
             />
           </div>
 
@@ -150,11 +152,12 @@ export const CreateCertificateModal = () => {
           </div>
 
           <div className="grid gap-2">
-            <Label>Image</Label>
+            <Label>Image <span className="text-red-500" aria-hidden="true">*</span></Label>
             <Input 
               type="file" 
               accept="image/*" 
               onChange={e => setForm(prev => ({ ...prev, image: e.target.files?.[0] ?? null }))} 
+              aria-required="true"
             />
           </div>
 

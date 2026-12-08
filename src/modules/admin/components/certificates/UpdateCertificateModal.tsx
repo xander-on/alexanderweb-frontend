@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import {
   Dialog, DialogContent,
   DialogFooter, DialogHeader, DialogTitle,
@@ -9,6 +10,7 @@ import { Textarea } from "@/libraries/neo_brutalist/components/ui/textarea";
 import { MultiSelect } from "@/modules/shared/components/MultiSelect";
 import { useUpdateCertificateForm } from "../../hooks/use-update-certificate-form";
 import { DialogDescription } from "@radix-ui/react-dialog";
+import imageNotFound from "@/assets/images/generals/image-not-found.png";
 
 
 export const UpdateCertificateModal = () => {
@@ -21,7 +23,24 @@ export const UpdateCertificateModal = () => {
   } = useUpdateCertificateForm();
 
   const isPending = mutation.isPending;
-  const isDisabledSubmit = !form.name || mutation.isPending;
+  const isDisabledSubmit =
+    !form.name ||
+    !form.description ||
+    (!form.image && !certificate?.image) ||
+    mutation.isPending;
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!form.image) {
+      setPreviewUrl(null);
+      return;
+    }
+    const url = URL.createObjectURL(form.image);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [form.image]);
 
   return (
     <Dialog 
@@ -40,33 +59,91 @@ export const UpdateCertificateModal = () => {
           certificate && 
           <div className="grid gap-4">
             <div className="grid gap-2">
-              <Label>Name</Label>
+              <Label>
+                Name{" "}
+                <span className="text-red-500" aria-hidden="true">*</span>
+              </Label>
               <Input
                 value={form.name}
                 onChange={e => setForm(s => ({ ...s, name: e.target.value}) )}
                 placeholder="Certificate name"
+                aria-required="true"
                 disabled={isPending}
               />
             </div>
 
-            <div className="grid gap-2">
-              <Label>Link</Label>
-              <Input
-                value={form.link}
-                onChange={e => setForm(s => ({ ...s, link: e.target.value}) )}
-                placeholder="https://..."
-                disabled={isPending}
-              />
-            </div>
 
             <div className="grid gap-2">
-              <Label>Description</Label>
+              <Label>
+                Description{" "} 
+                <span className="text-red-500" aria-hidden="true">*</span>
+              </Label>
               <Textarea
                 value={form.description}
                 onChange={e => setForm(s => ({ ...s, description: e.target.value}) )}
                 placeholder="Description"
                 rows={3}
+                aria-required="true"
                 disabled={isPending}
+              />
+            </div>    
+
+            <div className="grid gap-2">
+              <Label>Image <span className="text-red-500" aria-hidden="true">*</span></Label>
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={e => setForm(prev => ({ ...prev, image: e.target.files?.[0] ?? null }))}
+                aria-required="true"
+                disabled={isPending}
+              />
+              <Button
+                type="button"
+                variant="neutral"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isPending}
+              >
+                { 
+                  form.image 
+                  ? `${form.image.name} (cambiar)` 
+                  : "Cambiar imagen"
+                }
+              </Button>
+
+              <div className="flex justify-around mt-2 gap-4">
+                <div className="flex flex-col items-center gap-1">
+                  <img
+                    src={certificate.image || imageNotFound}
+                    alt={certificate.name}
+                    className="h-30 w-40 object-cover border border-border"
+                  />
+                  <span className="text-xs opacity-70">Current</span>
+                </div>
+
+                {
+                  previewUrl &&
+                  <div className="flex flex-col items-center gap-1">
+                    <img
+                      src={previewUrl}
+                      alt="Nueva imagen"
+                      className="h-30 w-40 object-cover border border-border"
+                    />
+                    <span className="text-xs opacity-70">New</span>
+                  </div>
+                }
+              </div>
+            </div>       
+
+            <div className="grid gap-2">
+              <Label>Tags</Label>
+              <MultiSelect
+                options={tagsOpts}
+                value={form.tagIds}
+                onChange={tagIds => setForm(s => ({ ...s, tagIds }) )}
+                placeholder="Selecciona los tags"
               />
             </div>
 
@@ -81,46 +158,16 @@ export const UpdateCertificateModal = () => {
             </div>
 
             <div className="grid gap-2">
-              <Label>Tags</Label>
-              <MultiSelect
-                options={tagsOpts}
-                value={form.tagIds}
-                onChange={tagIds => setForm(s => ({ ...s, tagIds }) )}
-                placeholder="Selecciona los tags"
+              <Label>Link</Label>
+              <Input
+                value={form.link}
+                onChange={e => setForm(s => ({ ...s, link: e.target.value}) )}
+                placeholder="https://..."
+                disabled={isPending}
               />
             </div>
 
-            <div className="grid gap-2">
-              <Label>Image</Label>
-
-                <Input
-                  type="file"
-                  accept="image/*"
-                  onChange={e => setForm(prev => ({ ...prev, image: e.target.files?.[0] ?? null }))}
-                  disabled={isPending}
-                />
-
-                <div className="flex justify-around mt-2">
-                  {
-                    (certificate.image && !form.image) && 
-                    <img 
-                      src={certificate.image} 
-                      alt={certificate.name} 
-                      className="h-30 w-40 object-cover border border-border" 
-                    />
-                  }
-
-                  {
-                    (certificate.image && !form.image) && 
-                    <img 
-                      src={certificate.image} 
-                      alt={certificate.name} 
-                      className="h-30 w-40 object-cover border border-border" 
-                    />
-                  }
-
-                </div>
-            </div>
+            
           </div>
         }
 
