@@ -1,4 +1,4 @@
-import { useCertificates, UseCertificateType } from "@/modules/certificates/hooks/use-certificates";
+import { useCertificates } from "@/modules/certificates/hooks/use-certificates";
 import { uploadFileAction } from "@/modules/shared/files/upload-file.action";
 import { useTags } from "@/modules/tags/hooks/use-tags";
 import { useEffect, useState } from "react";

@@ -8,13 +8,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/libraries/neo_brutalist/components/ui";
-import { useCertificates, UseCertificateType } from "@/modules/certificates/hooks/use-certificates";
+import { useCertificates } from "@/modules/certificates/hooks/use-certificates";
 import { toast } from "sonner";
 
 
 export const DeleteCertificateModal = () => {
 
-  const { getCerfiticatesQuery, deleteCertificateMutation } = useCertificates(UseCertificateType.GET_ALL);
+  const { getCerfiticatesQuery, deleteCertificateMutation } = useCertificates();
   const certificates = getCerfiticatesQuery.data ?? [];
 
   const [searchParams, setSearchParams] = useSearchParams();

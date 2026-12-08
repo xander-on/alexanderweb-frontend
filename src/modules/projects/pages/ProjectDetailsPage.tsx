@@ -7,17 +7,25 @@ import { Gallery }           from "@/modules/shared/components/Gallery";
 import { Tag }               from "@/modules/shared/components/Tag";
 import { FontAwesomeIcon }   from "@fortawesome/react-fontawesome";
 import ReactMarkdown         from "react-markdown";
-import { useGetProject }     from "@/modules/projects/hooks/useGetProject";
 import { Button }            from "@/libraries/neo_brutalist/components/ui";
 import { useParams }         from "react-router-dom";
+import { useProjects } from "../hooks/use-projects";
 
 export const ProjectDetailsPage = () => {
 
   const { slug } = useParams();
-  const { project, loading } = useGetProject(slug ?? "");
+  const { searchProjectsQuery } = useProjects({slug});
+
+  const project = searchProjectsQuery.data?.length 
+    ? searchProjectsQuery.data[0]
+    : null;
+
+  const loading = searchProjectsQuery.isLoading;
+
 
   if (!slug || loading) return <GeneralLoader />;
   if (!project) return null;
+
 
   const {
     name,

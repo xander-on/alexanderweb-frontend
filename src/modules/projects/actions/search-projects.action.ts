@@ -5,26 +5,28 @@ import type { ProjectResponse } from "@/modules/projects/interfaces/project.resp
 import type { Paginated } from "@/modules/shared/interfaces/paginated.reponse";
 
 export interface SearchProjectsFilters {
+  id     ?: string;
+  slug   ?: string;
   search ?: string;
   page   ?: number;
   limit  ?: number;
 }
 
 export const searchProjectsAction = async (
-  filters: SearchProjectsFilters = {}
-): Promise<Project[] | null> => {
+  filters: SearchProjectsFilters
+): Promise<Project[]> => {
 
   try {
     const { data } = await backendApi.get<Paginated<ProjectResponse>>("/projects/search", {
       params: filters
     });
 
-    if (!data) return null;
+    if (!data) return [];
 
     return data.data.map(project => ProjectMapper.fromResponseToProject(project));
 
   } catch (error) {
     console.log('error al buscar los proyectos', error);
-    return null;
+    return [];
   }
 }
