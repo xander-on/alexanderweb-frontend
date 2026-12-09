@@ -13,6 +13,7 @@ import { useProjects } from "@/modules/projects/hooks/use-projects";
 import { Tag } from "@/modules/shared/components/Tag";
 import { BackToMenu } from "@/modules/admin/components/BackToMenu";
 import { ViewProjectModal } from "@/modules/admin/components/projects/ViewProjectModal";
+import { CreateProjectModal } from "@/modules/admin/components/projects/CreateProjectModal";
 
 export const ProjectsAdminPage = () => {
 
@@ -25,7 +26,7 @@ export const ProjectsAdminPage = () => {
       <BackToMenu />
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-3xl font-bold">PROJECTS</h3>
-        <Button type="button">
+        <Button type="button" onClick={() => setSearchParams({ create: "1" })}>
           <Plus />
           Crear
         </Button>
@@ -98,6 +99,7 @@ export const ProjectsAdminPage = () => {
       </Table>
 
       <ViewProjectModal />
+      <CreateProjectModal />
     </div>
   )
 }

@@ -1,7 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { getAllProjectsAction } from "@/modules/projects/actions/getAllProjects.action";
 import type { Project } from "@/modules/projects/interfaces/project.entity";
 import { searchProjectsAction, type SearchProjectsFilters } from "../actions/search-projects.action";
+import { createProjectAction } from "@/modules/projects/actions/create-project.action";
 
 const staleTime = 100 * 60 * 5;
 
@@ -19,8 +20,17 @@ export const useProjects = (filters:SearchProjectsFilters = {}) => {
     staleTime,
   });
 
+  const createProjectMutation = useMutation({
+    mutationFn: createProjectAction,
+    onSuccess: () => {
+      getProjectsQuery.refetch();
+      searchProjectsQuery.refetch();
+    },
+  });
+
   return {
     getProjectsQuery,
-    searchProjectsQuery
+    searchProjectsQuery,
+    createProjectMutation
   }
 }
