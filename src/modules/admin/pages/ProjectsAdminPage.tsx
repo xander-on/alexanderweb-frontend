@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { Plus, Eye, Pencil, Trash2 } from "lucide-react";
 import {
   Button,
@@ -11,9 +12,11 @@ import {
 import { useProjects } from "@/modules/projects/hooks/use-projects";
 import { Tag } from "@/modules/shared/components/Tag";
 import { BackToMenu } from "@/modules/admin/components/BackToMenu";
+import { ViewProjectModal } from "@/modules/admin/components/projects/ViewProjectModal";
 
 export const ProjectsAdminPage = () => {
 
+  const [, setSearchParams] = useSearchParams();
   const { getProjectsQuery } = useProjects();
   const projects = getProjectsQuery.data ?? [];
 
@@ -66,6 +69,7 @@ export const ProjectsAdminPage = () => {
                       size="icon"
                       variant="neutral"
                       className="bg-blue-500 text-black"
+                      onClick={() => setSearchParams({ view: p.id })}
                     >
                       <Eye />
                     </Button>
@@ -92,6 +96,8 @@ export const ProjectsAdminPage = () => {
           }
         </TableBody>
       </Table>
+
+      <ViewProjectModal />
     </div>
   )
 }
