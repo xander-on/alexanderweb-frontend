@@ -14,6 +14,7 @@ import { Tag } from "@/modules/shared/components/Tag";
 import { BackToMenu } from "@/modules/admin/components/BackToMenu";
 import { ViewProjectModal } from "@/modules/admin/components/projects/ViewProjectModal";
 import { CreateProjectModal } from "@/modules/admin/components/projects/CreateProjectModal";
+import { DeleteProjectModal } from "@/modules/admin/components/projects/DeleteProjectModal";
 
 export const ProjectsAdminPage = () => {
 
@@ -87,6 +88,7 @@ export const ProjectsAdminPage = () => {
                       size="icon"
                       variant="neutral"
                       className="bg-red-500 text-black"
+                      onClick={() => setSearchParams({ delete: p.id })}
                     >
                       <Trash2 />
                     </Button>
@@ -100,6 +102,7 @@ export const ProjectsAdminPage = () => {
 
       <ViewProjectModal />
       <CreateProjectModal />
+      <DeleteProjectModal />
     </div>
   )
 }

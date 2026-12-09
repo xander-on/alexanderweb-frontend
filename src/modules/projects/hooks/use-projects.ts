@@ -3,6 +3,7 @@ import { getAllProjectsAction } from "@/modules/projects/actions/getAllProjects.
 import type { Project } from "@/modules/projects/interfaces/project.entity";
 import { searchProjectsAction, type SearchProjectsFilters } from "../actions/search-projects.action";
 import { createProjectAction } from "@/modules/projects/actions/create-project.action";
+import { deleteProjectAction } from "@/modules/projects/actions/delete-project.action";
 
 const staleTime = 100 * 60 * 5;
 
@@ -28,9 +29,18 @@ export const useProjects = (filters:SearchProjectsFilters = {}) => {
     },
   });
 
+  const deleteProjectMutation = useMutation({
+    mutationFn: deleteProjectAction,
+    onSuccess: () => {
+      getProjectsQuery.refetch();
+      searchProjectsQuery.refetch();
+    },
+  });
+
   return {
     getProjectsQuery,
     searchProjectsQuery,
-    createProjectMutation
+    createProjectMutation,
+    deleteProjectMutation
   }
 }
