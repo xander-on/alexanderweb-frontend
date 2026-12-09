@@ -6,9 +6,9 @@ import {
 } from "@/libraries/neo_brutalist/components/ui";
 import { MultiSelect } from "@/modules/shared/components/MultiSelect";
 import { DialogDescription } from "@radix-ui/react-dialog";
-import { RefreshCcw, X } from "lucide-react";
-import imageNotFound from "@/assets/images/generals/image-not-found.png";
+import { X } from "lucide-react";
 import { typeProjects } from "@/modules/projects/constants/project-icons";
+import { ImageFilePicker } from "@/modules/shared/components/ImageFilePicker";
 import { capitalizeFirst } from "@/modules/shared/utils/setText";
 import { useCreateProjectForm } from "../../hooks/use-create-project-form";
 
@@ -33,7 +33,6 @@ export const CreateProjectModal = () => {
     || !form.cover
     || mutation.isPending;
 
-  const coverInputRef = useRef<HTMLInputElement>(null);
   const galleryInputRef = useRef<HTMLInputElement>(null);
 
   return (
@@ -87,57 +86,23 @@ export const CreateProjectModal = () => {
               ))}
             </select>
           </div>
-
-          <div className="grid gap-2">
-            <Label>URL Preview</Label>
-            <Input
-              value={form.urlPreview}
-              onChange={e => setForm(s => ({ ...s, urlPreview: e.target.value }))}
-              placeholder="https://..."
-              disabled={isPending}
-            />
-          </div>
+            
+          <hr />
 
           <div className="grid gap-2">
             <Label>Cover <span className="text-red-500" aria-hidden="true">*</span></Label>
 
-            <div className="flex items-center justify-center mt-2 gap-4">
-              <div className="flex flex-col items-center gap-1">
-                <img
-                  src={previewUrl ?? imageNotFound}
-                  alt={form.cover?.name ?? "Project cover"}
-                  className="h-30 w-40 object-cover border border-border"
-                />
-                <span className="text-xs opacity-70">
-                  {form.cover ? "New" : "No image"}
-                </span>
-              </div>
-
-              <div className="w-4/12 flex justify-center">
-                <input
-                  ref={coverInputRef}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                    setForm(prev => ({ ...prev, cover: e.target.files?.[0] ?? null }))
-                  }
-                  aria-required="true"
-                  disabled={isPending}
-                />
-                <Button
-                  type="button"
-                  variant="neutral"
-                  onClick={() => coverInputRef.current?.click()}
-                  disabled={isPending}
-                >
-                  Change
-                  <RefreshCcw />
-                </Button>
-              </div>
-            </div>
+            <ImageFilePicker
+              previewUrl={previewUrl}
+              alt={form.cover?.name ?? "Project cover"}
+              onChange={file => setForm(prev => ({ ...prev, cover: file }))}
+              disabled={isPending}
+              required
+            />
           </div>
-
+          
+          <hr />
+          
           <div className="grid gap-2">
             <Label>Gallery</Label>
 
@@ -186,7 +151,9 @@ export const CreateProjectModal = () => {
               </button>
             </div>
           </div>
-
+          
+          <hr />
+          
           <div className="grid gap-2">
             <Label>Tags</Label>
             <MultiSelect
@@ -194,6 +161,16 @@ export const CreateProjectModal = () => {
               value={form.tagIds}
               onChange={tagIds => setForm(s => ({ ...s, tagIds }))}
               placeholder="Selecciona los tags"
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <Label>URL Preview</Label>
+            <Input
+              value={form.urlPreview}
+              onChange={e => setForm(s => ({ ...s, urlPreview: e.target.value }))}
+              placeholder="https://..."
+              disabled={isPending}
             />
           </div>
 

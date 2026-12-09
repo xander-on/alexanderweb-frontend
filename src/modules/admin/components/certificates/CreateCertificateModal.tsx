@@ -6,9 +6,7 @@ import {
 import { MultiSelect } from "@/modules/shared/components/MultiSelect";
 import { DialogDescription } from "@radix-ui/react-dialog";
 import { useCreateCertificateForm } from "../../hooks/use-create-certificate-form";
-import imageNotFound from "@/assets/images/generals/image-not-found.png";
-import { useRef } from "react";
-import { RefreshCcw } from "lucide-react";
+import { ImageFilePicker } from "@/modules/shared/components/ImageFilePicker";
 
 
 export const CreateCertificateModal = () => {
@@ -28,8 +26,6 @@ export const CreateCertificateModal = () => {
     || !form.description 
     || !form.image 
     || mutation.isPending
-
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
     <Dialog 
@@ -69,39 +65,13 @@ export const CreateCertificateModal = () => {
           <div className="grid gap-2">
             <Label>Image <span className="text-red-500" aria-hidden="true">*</span></Label>
 
-            <div className="flex items-center justify-center mt-2 gap-4">
-              <div className="flex flex-col items-center gap-1">
-                <img
-                  src={previewUrl ?? imageNotFound}
-                  alt={form.image?.name ?? "Imagen del certificado"}
-                  className="h-30 w-40 object-cover border border-border"
-                />
-                <span className="text-xs opacity-70">
-                  {form.image ? "New" : "No image"}
-                </span>
-              </div>
-
-              <div className="w-4/12 flex justify-center">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={e => setForm(prev => ({ ...prev, image: e.target.files?.[0] ?? null }))}
-                  aria-required="true"
-                  disabled={isPending}
-                />
-                <Button
-                  type="button"
-                  variant="neutral"
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={isPending}
-                >
-                  Change
-                  <RefreshCcw />
-                </Button>
-              </div>
-            </div>
+            <ImageFilePicker
+              previewUrl={previewUrl}
+              alt={form.image?.name ?? "Imagen del certificado"}
+              onChange={file => setForm(prev => ({ ...prev, image: file }))}
+              disabled={isPending}
+              required
+            />
           </div>
 
           <div className="grid gap-2">

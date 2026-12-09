@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import {
   Button,
   Dialog,
@@ -14,8 +13,7 @@ import {
 import { MultiSelect } from "@/modules/shared/components/MultiSelect";
 import { useUpdateCertificateForm } from "../../hooks/use-update-certificate-form";
 import { DialogDescription } from "@radix-ui/react-dialog";
-import imageNotFound from "@/assets/images/generals/image-not-found.png";
-import { RefreshCcw } from "lucide-react";
+import { ImageFilePicker } from "@/modules/shared/components/ImageFilePicker";
 
 
 export const UpdateCertificateModal = () => {
@@ -34,8 +32,6 @@ export const UpdateCertificateModal = () => {
     !form.description ||
     (!form.image && !certificate?.image) ||
     mutation.isPending;
-
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   return (
     <Dialog 
@@ -77,7 +73,6 @@ export const UpdateCertificateModal = () => {
               />
             </div>
 
-
             <div className="grid gap-2">
               <Label>
                 Description{" "} 
@@ -99,50 +94,14 @@ export const UpdateCertificateModal = () => {
                 <span className="text-red-500" aria-hidden="true">*</span>
               </Label>
 
-              <div className="flex items-center justify-center mt-2 gap-4">
-                <div className="flex flex-col items-center gap-1">
-                  <img
-                    src={certificate.image || imageNotFound}
-                    alt={certificate.name}
-                    className="h-30 w-40 object-cover border border-border"
-                  />
-                  <span className="text-xs opacity-70">Current</span>
-                </div>
-
-                {
-                  previewUrl &&
-                  <div className="flex flex-col items-center gap-1">
-                    <img
-                      src={previewUrl}
-                      alt="Nueva imagen"
-                      className="h-30 w-40 object-cover border border-border"
-                    />
-                    <span className="text-xs opacity-70">New</span>
-                  </div>
-                }
-                
-                <div className="w-4/12 flex justify-center">
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={e => setForm(prev => ({ ...prev, image: e.target.files?.[0] ?? null }))}
-                    aria-required="true"
-                    disabled={isPending}
-                  />
-                  <Button
-                    type="button"
-                    variant="neutral"
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isPending}
-                  >
-                    Change
-                    <RefreshCcw />
-                  </Button>
-                </div>
-
-              </div>
+              <ImageFilePicker
+                currentImageUrl={certificate.image}
+                previewUrl={previewUrl}
+                alt={certificate.name}
+                onChange={file => setForm(prev => ({ ...prev, image: file }))}
+                disabled={isPending}
+                required
+              />
             </div>       
 
             <div className="grid gap-2">

@@ -51,7 +51,7 @@ const ViewProjectModalContent = ({ id }: { id: string }) => {
                   <img
                     src={project.cover}
                     alt={project.name}
-                    className="w-full max-h-75 object-contain border-2 border-border"
+                    className="w-full max-h-75 object-contain "
                   />
 
                   <div className="flex flex-col gap-3">
