@@ -11,7 +11,7 @@ export const searchCertificatesAction = async (): Promise<Certificate[]> => {
   try{
     const { data } = await backendApi.get<Paginated<CertificateResponse>>("/certificates/search",{
       params:{
-        limit:100
+        size:100
       }
     });
 
