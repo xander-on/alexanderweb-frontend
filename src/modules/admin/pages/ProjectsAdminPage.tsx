@@ -15,6 +15,7 @@ import { BackToMenu } from "@/modules/admin/components/BackToMenu";
 import { ViewProjectModal } from "@/modules/admin/components/projects/ViewProjectModal";
 import { CreateProjectModal } from "@/modules/admin/components/projects/CreateProjectModal";
 import { DeleteProjectModal } from "@/modules/admin/components/projects/DeleteProjectModal";
+import { UpdateProjectModal } from "@/modules/admin/components/projects/UpdateProjectModal";
 
 export const ProjectsAdminPage = () => {
 
@@ -56,8 +57,8 @@ export const ProjectsAdminPage = () => {
                     {
                       p.tags.map(t =>
                         <Tag
-                          key={t}
-                          nameTech={t}
+                          key={t.id}
+                          nameTech={t.name}
                         />
                       )
                     }
@@ -80,6 +81,7 @@ export const ProjectsAdminPage = () => {
                       size="icon"
                       variant="neutral"
                       className="bg-yellow-500 text-black"
+                      onClick={() => setSearchParams({ update: p.id })}
                     >
                       <Pencil />
                     </Button>
@@ -103,6 +105,7 @@ export const ProjectsAdminPage = () => {
       <ViewProjectModal />
       <CreateProjectModal />
       <DeleteProjectModal />
+      <UpdateProjectModal />
     </div>
   )
 }

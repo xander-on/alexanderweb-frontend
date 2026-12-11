@@ -115,7 +115,7 @@ export const CreateProjectModal = () => {
               onChange={(e: ChangeEvent<HTMLInputElement>) => {
                 const files = Array.from(e.target.files ?? []);
                 if (files.length === 0) return;
-                setForm(s => ({ ...s, gallery: [...s.gallery, ...files] }));
+                setForm(s => ({ ...s, galleryFiles: [...s.galleryFiles, ...files] }));
                 e.target.value = "";
               }}
               disabled={isPending}

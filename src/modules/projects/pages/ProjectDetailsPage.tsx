@@ -33,7 +33,7 @@ export const ProjectDetailsPage = () => {
     tags,
     description,
     cover,
-    gallery,
+    galleryItems,
     urlRepositorio,
     urlPreview,
   } = project;
@@ -68,7 +68,7 @@ export const ProjectDetailsPage = () => {
 
           <div className="flex flex-wrap gap-2">
             {
-              tags.map(tag => <Tag key={tag} nameTech={tag} />)
+              tags.map(tag => <Tag key={tag.id} nameTech={tag.name} />)
             }
           </div>
 
@@ -104,7 +104,7 @@ export const ProjectDetailsPage = () => {
       {/* GALLERY */}
       <section className="mt-12 border-t-2 border-border pt-8">
         <h5 className="mb-4 text-lg font-heading">Screenshots:</h5>
-        <Gallery images={gallery} />
+        <Gallery images={galleryItems.map(g => g.url)} />
       </section>
 
     </main>

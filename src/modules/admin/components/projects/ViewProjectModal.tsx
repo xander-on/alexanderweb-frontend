@@ -62,7 +62,7 @@ const ViewProjectModalContent = ({ id }: { id: string }) => {
                     </span>
 
                     <div className="flex flex-wrap gap-2">
-                      {project.tags.map(t => <Tag key={t} nameTech={t} />)}
+                      {project.tags.map(t => <Tag key={t.id} nameTech={t.name} />)}
                     </div>
 
                     <div className="flex flex-col gap-3 mt-2">
@@ -91,10 +91,10 @@ const ViewProjectModalContent = ({ id }: { id: string }) => {
                 </div>
 
                 {/* GALERÍA */}
-                {project.gallery.length > 0 && (
+                {project.galleryItems.length > 0 && (
                   <div className="border-t-2 border-border pt-4">
                     <h5 className="mb-3 text-lg font-heading">Screenshots:</h5>
-                    <Gallery images={project.gallery} />
+                    <Gallery images={project.galleryItems.map(g => g.url)} />
                   </div>
                 )}
 

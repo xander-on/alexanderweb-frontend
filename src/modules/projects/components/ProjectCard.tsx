@@ -35,7 +35,7 @@ export const ProjectCard = ({ project }: Props) => {
         
         <div className="flex flex-wrap gap-2 justify-end">
           {tags.map((t) => (
-            <Tag key={t} nameTech={t} />
+            <Tag key={t.id} nameTech={t.name} />
           ))}
         </div>
 

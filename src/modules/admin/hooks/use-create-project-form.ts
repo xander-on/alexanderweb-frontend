@@ -13,7 +13,7 @@ const initialForm = {
   appType     : "web",
   urlPreview  : "",
   cover       : null as File | null,
-  gallery     : [] as File[],
+  galleryFiles : [] as File[],
   tagIds      : [] as string[],
 };
 
@@ -42,10 +42,10 @@ export const useCreateProjectForm = () => {
   }, [form.cover]);
 
   useEffect(() => {
-    const urls = form.gallery.map(f => URL.createObjectURL(f));
+    const urls = form.galleryFiles.map(f => URL.createObjectURL(f));
     setGalleryPreviews(urls);
     return () => urls.forEach(u => URL.revokeObjectURL(u));
-  }, [form.gallery]);
+  }, [form.galleryFiles]);
 
   const onClose = () => {
     if (mutation.isPending) return;
@@ -56,7 +56,7 @@ export const useCreateProjectForm = () => {
   };
 
   const removeGalleryImage = (index: number) => {
-    setForm(s => ({ ...s, gallery: s.gallery.filter((_, i) => i !== index) }));
+    setForm(s => ({ ...s, galleryFiles: s.galleryFiles.filter((_, i) => i !== index) }));
   };
 
   const onSubmit = async () => {
@@ -78,7 +78,7 @@ export const useCreateProjectForm = () => {
       }
 
       const gallery: CreateProjectGalleryItem[] = [];
-      for (const file of form.gallery) {
+      for (const file of form.galleryFiles) {
         const { url, publicId } = await uploadFileAction({ 
           file, 
           type: "projects", 

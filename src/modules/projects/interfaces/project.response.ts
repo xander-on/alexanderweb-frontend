@@ -4,6 +4,7 @@ export interface ProjectTagResponse {
 }
 
 export interface ProjectGalleryResponse {
+  id       : string;
   url      : string;
   publicId?: string | null;
 }
