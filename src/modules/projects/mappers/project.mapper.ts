@@ -14,7 +14,7 @@ export class ProjectMapper{
       appType     : project.appType,
       urlPreview  : project.urlPreview ?? undefined,
       cover       : project.cover,
-      gallery     : project.gallery,
+      gallery     : project.gallery.map(g => g.url),
       tags        : project.tags.map(t => t.name),
       isActive    : project.isActive
     }

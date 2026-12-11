@@ -52,6 +52,7 @@ export const Gallery = ({ images }: Props) => {
         index={index}
         plugins={[Zoom]}
         zoom={{ maxZoomPixelRatio: 3 }}
+        styles={{ root: { pointerEvents: "auto" } }}
       />
     </>
   );

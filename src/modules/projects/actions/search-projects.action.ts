@@ -9,7 +9,7 @@ export interface SearchProjectsFilters {
   slug   ?: string;
   search ?: string;
   page   ?: number;
-  limit  ?: number;
+  size   ?: number;
 }
 
 export const searchProjectsAction = async (

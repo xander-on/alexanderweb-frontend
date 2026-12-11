@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { useProjects } from "@/modules/projects/hooks/use-projects";
+import type { CreateProjectGalleryItem } from "@/modules/projects/interfaces/create-project.request";
 import { uploadFileAction } from "@/modules/shared/files/upload-file.action";
+import { slugify } from "@/modules/shared/utils/slugify";
 import { useTags } from "@/modules/tags/hooks/use-tags";
 
 const initialForm = {
@@ -61,27 +63,29 @@ export const useCreateProjectForm = () => {
 
     try {
       let cover = "";
+      let coverPublicId: string | undefined;
 
-      const projectName = form.name.trim().toUpperCase().replace(/\s+/g, '-');;
+      const projectFolder = slugify(form.name);
 
       if (form.cover) {
-        const { url } = await uploadFileAction({ 
+        const { url, publicId } = await uploadFileAction({ 
           file: form.cover, 
           type: "projects", 
-          folder: projectName 
+          folder: projectFolder 
         });
         cover = url;
+        coverPublicId = publicId;
       }
 
-      const gallery: string[] = [];
+      const gallery: CreateProjectGalleryItem[] = [];
       for (const file of form.gallery) {
-        const { url } = await uploadFileAction({ 
+        const { url, publicId } = await uploadFileAction({ 
           file, 
           type: "projects", 
-          folder: `${projectName}/gallery` 
+          folder: `${projectFolder}/gallery` 
         });
 
-        gallery.push(url);
+        gallery.push({ url, publicId });
       }
 
       mutation.mutate(
@@ -91,6 +95,7 @@ export const useCreateProjectForm = () => {
           appType     : form.appType,
           urlPreview  : form.urlPreview || undefined,
           cover,
+          coverPublicId,
           gallery,
           tagIds      : form.tagIds,
         },

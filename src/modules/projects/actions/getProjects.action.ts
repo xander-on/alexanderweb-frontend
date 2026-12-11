@@ -8,7 +8,7 @@ export const getProjectsAction = async (): Promise<Project[] | null> => {
 
   try {
     const { data } = await backendApi.get<Paginated<ProjectResponse>>("/projects/search", {
-      params: { limit: 100 }
+      params: { size: 100 }
     });
 
     if (!data) return null;

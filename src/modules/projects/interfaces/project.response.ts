@@ -3,6 +3,11 @@ export interface ProjectTagResponse {
   name : string;
 }
 
+export interface ProjectGalleryResponse {
+  url      : string;
+  publicId?: string | null;
+}
+
 export interface ProjectResponse {
   id          : string;
   slug        : string;
@@ -11,7 +16,7 @@ export interface ProjectResponse {
   appType     : string;
   urlPreview ?: string | null;
   cover       : string;
-  gallery     : string[];
+  gallery     : ProjectGalleryResponse[];
   isActive    : boolean;
   tags        : ProjectTagResponse[];
 }
