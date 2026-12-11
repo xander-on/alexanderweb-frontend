@@ -3,7 +3,7 @@ import { getCertificatesAction } from "@/modules/certificates/actions/get-certif
 import { createCertificateAction } from "@/modules/certificates/actions/create-certificate.action";
 import { deleteCertificateAction } from "@/modules/certificates/actions/delete-certificate.action";
 import { updateCertificateAction } from "@/modules/certificates/actions/update-certificate.action";
-import { searchCertificatesAction } from "../actions/search-certificates.action";
+import { searchCertificatesAction, type SearchCertificatesFilters } from "../actions/search-certificates.action";
 import type { Certificate } from "@/modules/certificates/interfaces/certificate.interface";
 
 export enum UseCertificateType {
@@ -15,7 +15,7 @@ export enum UseCertificateType {
 
 const staleTime = 100 * 60 * 5;
 
-export const useCertificates = () => {
+export const useCertificates = (filters:SearchCertificatesFilters ={}) => {
 
   const getCerfiticatesQuery = useQuery<Certificate[]>({
     queryKey: ['all-certificates'],
@@ -26,7 +26,7 @@ export const useCertificates = () => {
 
   const searchCertificatesQuery = useQuery<Certificate[]>({
     queryKey: ['search-certificates'],
-    queryFn: searchCertificatesAction,
+    queryFn: () => searchCertificatesAction(filters),
     staleTime,
     // enabled: queryKey === UseCertificateType.SEARCH
   });

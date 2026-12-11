@@ -3,10 +3,10 @@ import { CertificateViewer } from "@/modules/certificates/components/Certificate
 import { useCertificates } from "@/modules/certificates/hooks/use-certificates";
 
 
-
 export const CertificatesPage = () => {
 
-  const { searchCertificatesQuery } = useCertificates();
+  const searchFilters = { size: 100 }
+  const { searchCertificatesQuery } = useCertificates(searchFilters);
   const certificates = searchCertificatesQuery.data ?? [];
 
   return (

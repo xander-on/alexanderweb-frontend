@@ -4,15 +4,20 @@ import type { Paginated } from "@/modules/shared/interfaces/paginated.reponse";
 import type { CertificateResponse } from "../interfaces/certificate.response";
 import { CertificateMapper } from "../mappers/certificate.mapper";
 
+export interface SearchCertificatesFilters{
+  id     ?: string;
+  search ?: string;
+  page   ?: number;
+  size   ?: number;
+}
 
 
-
-export const searchCertificatesAction = async (): Promise<Certificate[]> => {
+export const searchCertificatesAction = async (
+  filters: SearchCertificatesFilters
+): Promise<Certificate[]> => {
   try{
     const { data } = await backendApi.get<Paginated<CertificateResponse>>("/certificates/search",{
-      params:{
-        size:100
-      }
+      params: filters
     });
 
     if (!data) 
