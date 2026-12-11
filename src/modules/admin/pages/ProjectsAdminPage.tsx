@@ -38,7 +38,7 @@ export const ProjectsAdminPage = () => {
           <TableRow className="bg-[#1f1f1f] text-main [&_th]:text-main">
             <TableHead>Name</TableHead>
             <TableHead>Tags</TableHead>
-            <TableHead>Status</TableHead>
+            <TableHead>Active</TableHead>
             <TableHead className="text-right">Actions</TableHead>
           </TableRow>
         </TableHeader>

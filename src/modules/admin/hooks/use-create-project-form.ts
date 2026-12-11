@@ -62,14 +62,25 @@ export const useCreateProjectForm = () => {
     try {
       let cover = "";
 
+      const projectName = form.name.trim().toUpperCase().replace(/\s+/g, '-');;
+
       if (form.cover) {
-        const { url } = await uploadFileAction({ file: form.cover, type: "projects" });
+        const { url } = await uploadFileAction({ 
+          file: form.cover, 
+          type: "projects", 
+          folder: projectName 
+        });
         cover = url;
       }
 
       const gallery: string[] = [];
       for (const file of form.gallery) {
-        const { url } = await uploadFileAction({ file, type: "projects" });
+        const { url } = await uploadFileAction({ 
+          file, 
+          type: "projects", 
+          folder: `${projectName}/gallery` 
+        });
+
         gallery.push(url);
       }
 

@@ -12,7 +12,6 @@ export const uploadFileAction = async (fileUploadData: FileUploadData)
 
   try{
     const formData = new FormData();
-
     const { file, type, folder } = fileUploadData;
 
     formData.append("file", file);
