@@ -9,7 +9,11 @@ import { CertificateMapper } from "../mappers/certificate.mapper";
 
 export const searchCertificatesAction = async (): Promise<Certificate[]> => {
   try{
-    const { data } = await backendApi.get<Paginated<CertificateResponse>>("/certificates/search");
+    const { data } = await backendApi.get<Paginated<CertificateResponse>>("/certificates/search",{
+      params:{
+        limit:100
+      }
+    });
 
     if (!data) 
       throw "Error al buscar los certificados";
