@@ -3,17 +3,17 @@ import { ProjectMapper }        from "@/modules/projects/mappers/project.mapper"
 import type { Project }         from "@/modules/projects/interfaces/project.entity";
 import type { ProjectResponse } from "@/modules/projects/interfaces/project.response";
 
-export const getAllProjectsAction = async (): Promise<Project[]> => {
+export const getProjectsAction = async (): Promise<Project[]> => {
 
   try {
     const { data } = await backendApi.get<ProjectResponse[]>("/projects");
 
-    if (!data) throw "Error al obtener los proyectos";
+    if (!data) return [];
 
-    return data.map(ProjectMapper.fromResponseToProject);
+    return data.map(project => ProjectMapper.fromResponseToProject(project));
 
   } catch (error) {
     console.log('error al cargar los proyectos', error);
-    throw "Error al obtener los proyectos";
+    return [];
   }
 }
